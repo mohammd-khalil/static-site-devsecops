@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: static-site
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/mohammd-khalil/static-site-devsecops.git
+    targetRevision: main
+    path: k8s/Helm/my-static-web # target directory
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true # prune the deleted item in the source 
+      selfHeal: true # ArgoCD will revert anything changed by hand to the same as the source
+    syncOptions:
+      - CreateNamespace=true # if namespace isn't existed argocd will create it
