@@ -1,6 +1,6 @@
 FROM nginx:alpine
 
-RUN apk update && apk upgrade --no-cache libcrypto3 libssl3 libxml2
+RUN apk update && apk upgrade --no-cache
 
 # 1. Create non-root user and group
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
