@@ -11,10 +11,40 @@ spec:
     path: k8s/Helm/my-static-web # target directory
   destination:
     server: https://kubernetes.default.svc
-    namespace: default
+    namespace: static-web
   syncPolicy:
     automated:
       prune: true # prune the deleted item in the source 
       selfHeal: true # ArgoCD will revert anything changed by hand to the same as the source
     syncOptions:
       - CreateNamespace=true # if namespace isn't existed argocd will create it
+
+--- 
+# Configure ArogCD to sync the nginx exporter repo on github in my
+# cluster 
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nginx-exporter
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://prometheus-community.github.io/helm-charts
+      chart: prometheus-nginx-exporter
+      targetRevision: 2.0.1
+      helm:
+        valueFiles:
+          - $values/Monitoring/nginx-exporter-values.yaml
+    - repoURL: https://github.com/mohammd-khalil/static-site-devsecops.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
