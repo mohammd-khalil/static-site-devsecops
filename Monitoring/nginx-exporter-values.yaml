@@ -1,0 +1,22 @@
+# This the values yaml file for installing nginx exporter 
+# into the cluster using Helm from prometheus-stack repo
+
+
+# The application will be runing in the default namespace
+nginxServer: "http://static-web-app.default.svc.cluster.local:8080/stub_status"
+
+replicaCount: 1
+
+service:
+  type: ClusterIP
+  port: 9113
+
+# Let the Prometheus Operator (kube-prometheus-stack, release "prometheus")
+# discover this exporter automatically — no manual scrape config needed.
+serviceMonitor:
+  enabled: true
+  interval: 30s
+  path: /metrics
+  timeout: 10s
+  additionalLabels:
+    release: prometheus
