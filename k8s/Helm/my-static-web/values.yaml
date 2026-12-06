@@ -11,7 +11,7 @@ resources:
     ephemeral-storage: "256Mi" # temporary disk storage attatched to the pod
 image:
   repository: ghcr.io/mohammd-khalil/static-site-devsecops
-  tag: "8dbd08a29c6d1cadeb64bcc98bed049da83cf7b6"
+  tag: "178d2869a47f7ec195a40486d6eb55a0609e4b84"
   pullPolicy: IfNotPresent
 serviceAccount:
   # Specifies whether a service account should be created
