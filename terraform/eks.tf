@@ -15,14 +15,14 @@ module "eks" {
     enabled = false
   }
 
-  vpc_id     = module.vpc.vpc_id  # Create nodes in vpc created from vpc file
-  subnet_ids = module.vpc.private_subnets   # Create the Nodes in the private subnet 
+  vpc_id                   = module.vpc.vpc_id          # Create nodes in vpc created from vpc file
+  subnet_ids               = module.vpc.private_subnets # Create the Nodes in the private subnet 
   control_plane_subnet_ids = module.vpc.private_subnets
-  
+
   addons = {
-    coredns = {}   # Allow pods to commuinacate with each other using thier name
-    kube-proxy = {}  # Responsible for networking for pods 
-    vpc-cni = {      #
+    coredns    = {} # Allow pods to commuinacate with each other using thier name
+    kube-proxy = {} # Responsible for networking for pods 
+    vpc-cni = {     #
       before_compute = true
     }
     eks-pod-identity-agent = {
