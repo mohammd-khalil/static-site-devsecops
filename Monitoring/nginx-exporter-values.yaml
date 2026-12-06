@@ -3,8 +3,8 @@
 
 
 # The application will be runing in the default namespace
-nginxServer: "http://static-web-app.default.svc.cluster.local:8080/stub_status"
-
+nginxServer: "http://static-web-app.static-web.svc.cluster.local:8080/stub_status"
+# http://servicename.namespace.svc.cluster.local:port/scraped_data_path
 replicaCount: 1
 
 service:
