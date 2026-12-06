@@ -19,7 +19,7 @@ serviceAccount:
   # Annotations to add to the service account
   annotations: {}
 service:
-  type: ClusterIP
+  type: LoadBalancer
   port: 8080
 ingress:
   enabled: true
